@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玥鳴 YUEMING — 曹云馨 Vicky Tsao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #ede9e0;
+    --ink: #111109;
+    --ink2: #3a3a34;
+    --muted: #888070;
+    --gold: #b8922a;
+    --gold-light: #d4a63a;
+    --gold-pale: rgba(184,146,42,0.1);
+    --border: rgba(17,17,9,0.1);
+    --border-gold: rgba(184,146,42,0.3);
+    --nav-h: 64px;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* ─── GLOBAL TOUCH & ACCESSIBILITY ─── */
+  a, button { -webkit-tap-highlight-color: transparent; }
+  button, [role="button"], a.btn { touch-action: manipulation; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+    .fade-up { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    height: var(--nav-h);
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, border-color 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(245,242,235,0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: var(--border);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    z-index: 201;
+  }
+  .nav-logo-img {
+    height: 34px;
+    width: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    display: block;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HAMBURGER ─── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 201;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ─── MOBILE MENU ─── */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 199;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .nav-mobile.open { opacity: 1; }
+  .nav-mobile a {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-mobile a:first-child { border-top: 1px solid var(--border); }
+  .nav-mobile a:hover { color: var(--gold); }
+  .nav-mobile-sub {
+    margin-top: 2.5rem;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-char {
+    position: absolute;
+    top: 50%;
+    right: -2rem;
+    transform: translateY(-50%);
+    font-size: clamp(16rem, 35vw, 42rem);
+    font-weight: 900;
+    color: var(--ink);
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: calc(var(--nav-h) + 4rem);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  .hero-eyebrow-text {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name-en {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink2);
+    margin-bottom: 2rem;
+    display: block;
+    text-transform: uppercase;
+  }
+  .hero-tenses {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tense-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .tense-value { font-size: 0.95rem; color: var(--ink2); }
+  .hero-tagline {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 2;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.2rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    min-height: 44px;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    cursor: pointer;
+  }
+  .btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .btn-gold:hover { background: transparent; color: var(--gold); }
+  .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 7rem 3rem; scroll-margin-top: var(--nav-h); }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-concept { margin-bottom: 2rem; }
+  .concept-deco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 2rem;
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border-gold);
+    overflow: hidden;
+  }
+  .concept-deco-watermark {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    height: 130px;
+    width: auto;
+    opacity: 0.08;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .concept-deco-line {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0.75rem auto;
+  }
+  .concept-zh-main {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+    line-height: 1;
+    margin: 0.25rem 0;
+  }
+  .concept-zh-sub {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .concept-en-deco {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink2);
+  }
+  .concept-en-deco em { color: var(--gold); font-weight: 500; }
+  .about-body { font-size: 0.95rem; color: var(--ink2); line-height: 2.1; }
+  .about-body p + p { margin-top: 1rem; }
+  .about-info { display: flex; flex-direction: column; }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .info-value { font-size: 0.88rem; color: var(--ink2); text-align: right; line-height: 1.5; }
+
+  /* ─── EXPERTISE ─── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .expertise-card { background: var(--bg); padding: 2rem 1.5rem; transition: background 0.2s; }
+  .expertise-card:hover { background: var(--gold-pale); }
+  .expertise-num {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .expertise-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .expertise-desc { font-family: 'DM Mono', 'Courier New', monospace; font-size: 11px; color: var(--muted); line-height: 1.9; }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--ink); color: #f5f2eb; }
+  #projects .section-title { color: #f5f2eb; }
+  #projects .section-header { border-color: rgba(245,242,235,0.1); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(245,242,235,0.08);
+  }
+  .project-card { background: var(--ink); padding: 2.5rem; transition: background 0.25s; }
+  .project-card:hover { background: #1a1a14; }
+  .project-card.featured { grid-column: span 2; background: #161610; }
+  .project-period {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .project-name { font-size: 1.3rem; font-weight: 600; color: #f5f2eb; margin-bottom: 0.6rem; line-height: 1.3; }
+  .project-card.featured .project-name { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; }
+  .project-role {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .project-desc { font-size: 0.88rem; color: rgba(245,242,235,0.55); line-height: 1.9; }
+  .project-metrics {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(245,242,235,0.08);
+  }
+  .metric-num {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .metric-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(245,242,235,0.4);
+    display: block;
+    margin-top: 0.2rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(245,242,235,0.45);
+    border: 1px solid rgba(245,242,235,0.15);
+    padding: 4px 10px;
+  }
+
+  /* ─── CAREER ─── */
+  #career { background: var(--bg2); }
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item:first-child { border-top: 1px solid var(--border); }
+  .timeline-period {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    padding-top: 0.15rem;
+    line-height: 1.6;
+  }
+  .timeline-company { font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; color: var(--muted); display: block; margin-top: 0.4rem; }
+  .timeline-role { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .timeline-desc { font-size: 0.88rem; color: var(--ink2); line-height: 1.9; }
+
+  /* ─── CONTACT ─── */
+  .contact-hero-text {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.25;
+    max-width: 700px;
+    margin-bottom: 4rem;
+    letter-spacing: -0.01em;
+  }
+  .contact-hero-text strong { font-weight: 700; color: var(--gold); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-links { display: flex; flex-direction: column; }
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 56px;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    gap: 1rem;
+  }
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link-meta {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .contact-link:hover .contact-link-meta { color: var(--gold); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 0.85rem 1rem;
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { height: 110px; resize: vertical; }
+  .form-submit {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    min-height: 44px;
+    background: var(--gold);
+    color: #fff;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.2s;
+    align-self: flex-start;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+  .form-submit:hover { background: transparent; color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,242,235,0.4);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    mix-blend-mode: screen;
+  }
+  .footer-text { font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── LAPTOP (≤1100px) ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 0 2rem; }
+    section { padding: 6rem 2rem; }
+    #hero { padding: 0 2rem 4rem; }
+    .about-grid { gap: 3rem; }
+    .contact-grid { gap: 3rem; }
+  }
+
+  /* ─── TABLET (≤768px) ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 0 1.5rem 3.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; padding: 2rem 0; }
+    footer { padding: 1.5rem; }
+  }
+
+  /* ─── MOBILE (≤480px) ─── */
+  @media (max-width: 480px) {
+    section { padding: 4rem 1.25rem; }
+    #hero { padding: 0 1.25rem 3rem; }
+    .hero-content { padding-top: calc(var(--nav-h) + 2.5rem); }
+    .hero-tenses { gap: 1.5rem; }
+    .hero-stats { gap: 1.25rem; }
+    .stat-num { font-size: 1.8rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .project-card { padding: 1.75rem 1.25rem; }
+    .contact-hero-text { margin-bottom: 2.5rem; }
+    .btn { width: 100%; justify-content: center; }
+    .hero-cta { flex-direction: column; }
+    footer { flex-direction: column; text-align: center; align-items: center; }
+    .section-header { margin-bottom: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <img src="logo-horizontal.png" alt="玥鳴 YUEMING" class="nav-logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">關於</a></li>
+    <li><a href="#expertise">專長</a></li>
+    <li><a href="#projects">專案</a></li>
+    <li><a href="#career">經歷</a></li>
+    <li><a href="#contact">聯絡</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="開啟選單">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="nav-mobile" id="mobileMenu">
+  <a href="#about" class="mobile-link">關於</a>
+  <a href="#expertise" class="mobile-link">專長</a>
+  <a href="#projects" class="mobile-link">專案</a>
+  <a href="#career" class="mobile-link">經歷</a>
+  <a href="#contact" class="mobile-link">聯絡</a>
+  <p class="nav-mobile-sub">YUEMING · VICKY TSAO</p>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg-char">鳴</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Senior Project Manager · Event Consultant</span>
+    </div>
+    <h1 class="hero-name">曹云馨</h1>
+    <span class="hero-name-en">Vicky Tsao</span>
+    <div class="hero-tenses">
+      <div class="tense-item">
+        <span class="tense-label">過去式</span>
+        <span class="tense-value">媒體產業界小螺絲釘</span>
+      </div>
+      <div class="tense-item">
+        <span class="tense-label">現在式</span>
+        <span class="tense-value">專案進度控管魔術師</span>
+      </div>
+    </div>
+    <p class="hero-tagline">從玥出發，讓創意發聲；靜水深流，鳴而不凡。</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">15+</span><span class="stat-label">年資深經驗</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">年 TAICCA TCCF</span></div>
+      <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">單場活動人次</span></div>
+      <div class="stat"><span class="stat-num">300</span><span class="stat-label">人編制統籌</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="yuming-portfolio-2026.pdf" download class="btn btn-gold">查看專案成果</a>
+      <a href="#" class="btn btn-outline" data-mailto="tsaoyunhsin" data-domain="gmail.com">合作洽談</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">01</span>
+      <h2 class="section-title">關於玥鳴</h2>
+    </div>
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="about-concept">
+          <div class="concept-deco">
+            <img src="logo-vertical.png" alt="" class="concept-deco-watermark" loading="lazy">
+            <span class="concept-deco-line"></span>
+            <p class="concept-zh-main">靜水深流</p>
+            <p class="concept-zh-sub">一旦發聲，即極具影響力。</p>
+            <p class="concept-en-deco">Where depth meets clarity,<br><em>creativity speaks.</em></p>
+            <span class="concept-deco-line"></span>
+          </div>
+        </div>
+        <div class="about-body">
+          <p>具備超過 15 年豐富經驗的高階專案經理與展演統籌，專精於規劃大型政府活動、國際展覽與娛樂專案。</p>
+          <p>從媒體記者、文字編輯、社群經營，到專案管理、展覽統籌、行銷顧問——每一段歷程都是深度積累，每一個角色都讓協作更精準、執行更到位。</p>
+          <p>6 年深度參與文策院 TAICCA 旗下 TCCF 創意內容大會，連續 2 年與中華文化總會攜手，在繁複的多方協作與時程壓力下，始終讓一切如期、如質落地。</p>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="about-info">
+          <div class="info-row"><span class="info-label">所在地</span><span class="info-value">台灣，台北</span></div>
+          <div class="info-row"><span class="info-label">現職</span><span class="info-value">獨立專案統籌 · 展演與行銷顧問</span></div>
+          <div class="info-row"><span class="info-label">學歷</span><span class="info-value">世新大學 傳播管理學系</span></div>
+          <div class="info-row"><span class="info-label">語言</span><span class="info-value">中文 · 英文 · 台語<br>西班牙文（進修中）</span></div>
+          <div class="info-row"><span class="info-label">服務類型</span><span class="info-value">政府標案 · 展覽統籌 · 行銷顧問</span></div>
+          <div class="info-row"><span class="info-label">聯絡信箱</span><span class="info-value">tsaoyunhsin@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERTISE ─── -->
+<section id="expertise">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">02</span>
+      <h2 class="section-title">核心專長</h2>
+    </div>
+    <div class="expertise-grid fade-up">
+      <div class="expertise-card">
+        <span class="expertise-num">01</span>
+        <p class="expertise-name">展覽統籌</p>
+        <p class="expertise-desc">招商SOP建立<br>展務人力規劃與調度<br>國際客戶溝通服務<br>全場域動線管理</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-num">02</span>
+        <p class="expertise-name">專案進度控管</p>
+        <p class="expertise-desc">時程規劃與追蹤<br>跨部門協調整合<br>風險預判與應對<br>結案流程管理</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-num">03</span>
+        <p class="expertise-name">活動行銷企劃</p>
+        <p class="expertise-desc">行銷策略擬定與執行<br>社群內容規劃<br>媒體關係維繫<br>KOC / KOL合作</p>
+      </div>
+      <div class="expertise-card">
+        <span class="expertise-num">04</span>
+        <p class="expertise-name">展演行政統籌</p>
+        <p class="expertise-desc">後台人力調度<br>庶務統籌協調<br>大型表演行政<br>工讀生培訓管理</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">03</span>
+      <h2 class="section-title">代表專案</h2>
+    </div>
+    <div class="projects-grid fade-up">
+      <div class="project-card featured">
+        <span class="project-period">2020 – 2025 · 6年連續合作</span>
+        <h3 class="project-name">TCCF 台灣創意內容大會</h3>
+        <span class="project-role">展務統籌 · 專案行銷 · 進度控管</span>
+        <p class="project-desc">連續六年深度參與文策院（TAICCA）旗下旗艦展會，涵蓋 MARKET 市場展、INNOVATIONS 未來內容展、品牌行銷整合三大案型。2025 年於市場展成功匯聚全球 118 家機構共 112 個展位，含法國及首度率團設立之韓國 KOCCA 國家館。負責建立招商標準化作業程序（SOP）、客戶服務總窗口、展務人力規劃、跨廠商溝通協調。</p>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-num">118</span><span class="metric-label">全球參展機構</span></div>
+          <div class="metric"><span class="metric-num">112</span><span class="metric-label">展位席次</span></div>
+          <div class="metric"><span class="metric-num">10K+</span><span class="metric-label">活動參與人次</span></div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">政府標案</span><span class="tag">商務展</span><span class="tag">展覽統籌</span><span class="tag">專案管理</span><span class="tag">國際業者</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-period">2017 – 2019</span>
+        <h3 class="project-name">廣播電視金鐘獎</h3>
+        <span class="project-role">行銷統籌</span>
+        <p class="project-desc">連續三年主導金鐘獎頒獎典禮完整行銷執行，策劃整體行銷策略，規劃新聞媒體中心、星光紅毯媒體採訪流程，統籌所有記者會執行與媒體關係維繫。</p>
+        <div class="project-tags"><span class="tag">行銷企劃</span><span class="tag">活動執行</span><span class="tag">媒體關係</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-period">2025 – 2026 · 連續2年</span>
+        <h3 class="project-name">《WE ARE 我們的除夕夜》</h3>
+        <span class="project-role">後台行政統籌 · 中華文化總會</span>
+        <p class="project-desc">連續兩年擔任年度旗艦特別節目後台行政統籌，妥善調度與管理 200 至 300 人編制之後台行政與庶務團隊，確保演出零延誤。</p>
+        <div class="project-tags"><span class="tag">展演行政</span><span class="tag">人力調度</span><span class="tag">大型演出</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-period">2025</span>
+        <h3 class="project-name">DITP 泰國影視媒合交流會</h3>
+        <span class="project-role">專案企劃</span>
+        <p class="project-desc">成功促成由 17 家公司、11 個時段組成，近 180 場次的台泰跨國商務媒合會議。負責泰國廠商電子簡章製作、記者會接待及場次現場調度。</p>
+        <div class="project-tags"><span class="tag">國際交流</span><span class="tag">媒合會議</span><span class="tag">跨國專案</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-period">2025</span>
+        <h3 class="project-name">躍演劇團《釧兒》十週年台北場</h3>
+        <span class="project-role">後台行政協力</span>
+        <p class="project-desc">擔任旗艦劇院版台北場行政協力，妥善統籌與調度百人編制後台工作人員與庶務，確保劇場週期間所有行政運作順暢。</p>
+        <div class="project-tags"><span class="tag">劇場行政</span><span class="tag">人力統籌</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-period">2022</span>
+        <h3 class="project-name">阮劇團《皇都電姬》年度巡演</h3>
+        <span class="project-role">專案行銷</span>
+        <p class="project-desc">負責年度巡演行銷策略擬定、制定宣傳規劃、KOC/KOL合作規劃、新聞稿撰寫，及社群經營策略建議，全程提供行銷諮詢服務。</p>
+        <div class="project-tags"><span class="tag">行銷策略</span><span class="tag">表演藝術</span><span class="tag">社群行銷</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CAREER ─── -->
+<section id="career">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">04</span>
+      <h2 class="section-title">職涯歷程</h2>
+    </div>
+    <div class="timeline fade-up">
+      <div class="timeline-item">
+        <div>
+          <span class="timeline-period">2021.05 – 至今</span>
+          <span class="timeline-company">自僱</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">獨立專案統籌 · 展演與行銷顧問</h3>
+          <p class="timeline-desc">深度投入政府大型活動策展，以展覽統籌、行銷企劃、專案進度控管為核心服務。長期合作夥伴涵蓋文化內容策進院（TAICCA）、中華文化總會、躍演劇團、阮劇團等。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div>
+          <span class="timeline-period">2016.03 – 2021.02</span>
+          <span class="timeline-company">三立電視股份有限公司</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">專案經理</h3>
+          <p class="timeline-desc">主導金鐘獎（2017-2019）、AFA 亞洲時尚大賞（2018-2019）、台北跨年晚會（2017-2018）等指標性大型活動行銷策略與執行。經營管理百萬粉絲專頁（三立華劇 FB & IG），帶領 3 人專案團隊。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div>
+          <span class="timeline-period">2015.05 – 2016.02</span>
+          <span class="timeline-company">ETtoday 東森新聞雲</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">數位影音編導</h3>
+          <p class="timeline-desc">與業務部門合作，為廣告主企劃並製作專屬網路短影音內容。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div>
+          <span class="timeline-period">2013.08 – 2015.04</span>
+          <span class="timeline-company">三立電視股份有限公司</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">文字編輯</h3>
+          <p class="timeline-desc">統籌拍攝企劃，撰寫超過 30 本雜誌封面人物深度專訪文章，展現深厚文案力。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div>
+          <span class="timeline-period">2011.01 – 2013.08</span>
+          <span class="timeline-company">三立電視股份有限公司</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">娛樂記者</h3>
+          <p class="timeline-desc">負責韓國、日本及西洋跨國音樂新聞採訪，擔任熱門電視劇幕後花絮（BTS）編導，培養跨文化溝通能力。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">05</span>
+      <h2 class="section-title">合作洽談</h2>
+    </div>
+    <p class="contact-hero-text fade-up">
+      有個值得<strong>全力以赴</strong>的<br>專案，想一起讓它落地？
+    </p>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-links">
+          <a href="#" class="contact-link" data-mailto="tsaoyunhsin" data-domain="gmail.com">
+            tsaoyunhsin@gmail.com
+            <span class="contact-link-meta">✉ Email</span>
+          </a>
+          <a href="tel:+886917566322" class="contact-link">
+            +886 917 566 322
+            <span class="contact-link-meta">☎ Phone</span>
+          </a>
+          <a href="https://www.facebook.com/shinvicky" class="contact-link" target="_blank" rel="noopener">
+            facebook.com/shinvicky
+            <span class="contact-link-meta">↗ Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/vickytsao" class="contact-link" target="_blank" rel="noopener">
+            @vickytsao
+            <span class="contact-link-meta">↗ Instagram</span>
+          </a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="contact-form">
+          <div class="form-field">
+            <label class="form-label" for="f-name">您的姓名</label>
+            <input id="f-name" type="text" class="form-input" placeholder="王小明" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-email">電子郵件</label>
+            <input id="f-email" type="email" class="form-input" placeholder="hello@example.com" autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-msg">專案說明</label>
+            <textarea id="f-msg" class="form-textarea" placeholder="簡單說說您的專案類型與需求..."></textarea>
+          </div>
+          <button class="form-submit" id="formSubmit">送出訊息 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <img src="logo-white-horizontal.png" alt="玥鳴 YUEMING" class="footer-logo-img" loading="lazy">
+  <span class="footer-text">© 2026 曹云馨 · All Rights Reserved</span>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function openMenu() {
+    hamburger.classList.add('open');
+    mobileMenu.style.display = 'flex';
+    requestAnimationFrame(() => mobileMenu.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { mobileMenu.style.display = 'none'; }, 300);
+  }
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── Resolve mailto links ── */
+  document.querySelectorAll('[data-mailto]').forEach(el => {
+    const addr = el.dataset.mailto + '@' + el.dataset.domain;
+    el.href = 'mailto:' + addr;
+  });
+
+  document.getElementById('formSubmit').addEventListener('click', () => {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    const to = 'tsaoyunhsin' + '@' + 'gmail.com';
+    const subject = encodeURIComponent('【玥鳴合作洽談】' + (name ? name + ' 的來信' : '網站聯絡表單'));
+    const body = encodeURIComponent(
+      (name ? '您好，我是 ' + name + '。\n\n' : '') +
+      (msg || '（訊息內容為空）') +
+      (email ? '\n\n回覆信箱：' + email : '')
+    );
+    window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
